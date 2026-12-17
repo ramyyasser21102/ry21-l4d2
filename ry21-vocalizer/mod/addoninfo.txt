@@ -1,8 +1,8 @@
 "AddonInfo"
 {
 	AddonTitle		"RY21's Vocalizer"
-	AddonVersion		"2.4"
-	AddonDescription	"Six tactical radial menus with optional team chat, plus lines for each survivor. Based on ion's Vocalizer, with ideas from Helrika's Vocalizer."
+	AddonVersion		"2.6"
+	AddonDescription	"Six tactical radial menus with optional team chat, plus lines for each survivor. Hosts with Admin System can also revive, heal, and add or kick bots. Based on ion's Vocalizer, with ideas from Helrika's Vocalizer."
 	AddonAuthor		"RY21"
 
 	AddonSteamAppID		550

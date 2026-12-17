@@ -1,0 +1,6 @@
+"VertexLitGeneric"
+{
+"$basetexture" "weapons\fists\fists"
+"$nocull" "1"
+$no_draw 1
+}
