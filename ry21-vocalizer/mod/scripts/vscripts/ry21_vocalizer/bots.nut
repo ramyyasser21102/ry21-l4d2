@@ -2,7 +2,6 @@ const RY21_TEAM_SURVIVORS = 2;
 const RY21_TEAM_L4D1_SURVIVORS = 4;
 const RY21_LAST_MAP_CHARACTER = 3;
 const RY21_SECONDS_TO_JOIN = 1.0;
-const RY21_SECONDS_BETWEEN_BOTS = 1.5;
 
 if (!("Ry21Bots" in getroottable()))
 {
@@ -25,6 +24,8 @@ if (!("Ry21Bots" in getroottable()))
 	francis = { game = 1, model = "biker", number = 3 }
 	louis = { game = 1, model = "manager", number = 2 }
 };
+
+::Ry21Bots.placesOnTheTeam <- ["Nick", "Rochelle", "Coach", "Ellis"];
 
 ::Ry21Bots.belongsHere <- function(name)
 {
@@ -128,64 +129,61 @@ if (::Ry21Bots.guardedAddSurvivor == null)
 	return true;
 }
 
-::Ry21Bots.takeRealPlace <- function(name)
+::Ry21Bots.whoHasPlace <- function(number)
 {
-	local number = ::Ry21Bots.survivors[name].number;
-	local newcomer = null;
 	foreach (survivor in ::Ry21Bots.team())
 	{
 		if (NetProps.GetPropInt(survivor, "m_survivorCharacter") == number)
-			return;
-		if (::Ry21Bots.isAdded(survivor) && ::Ry21Bots.nameOf(survivor) == name)
-			newcomer = survivor;
+			return survivor;
 	}
-	if (newcomer == null)
+	return null;
+}
+
+::Ry21Bots.welcome <- function(joined)
+{
+	local bot = ::Ry21Bots.whoHasPlace(joined.number);
+	if (bot == null || !::Ry21Bots.isFreeBot(bot))
+	{
+		printl("[RY21] the bot for place " + joined.number + " did not join");
 		return;
-	NetProps.SetPropInt(newcomer, "m_survivorCharacter", number);
-	newcomer.SetContext("DistToClosestSurvivor", "-1", 0.1);
-	printl("[RY21] " + name + " took the real place on the team");
+	}
+	if (bot.IsDead() || bot.IsDying())
+		bot.ReviveByDefib();
+	bot.SetOrigin(joined.location);
+	printl("[RY21] " + ::Ry21Bots.nameOf(bot) + " is back on the team");
+}
+
+::Ry21Bots.addTeammate <- function(player, number)
+{
+	SendToServerConsole("sb_add " + ::Ry21Bots.placesOnTheTeam[number]);
+	::VSLib.Timers.AddTimer(RY21_SECONDS_TO_JOIN, false, ::Ry21Bots.welcome, { number = number, location = player.GetLookingLocation() });
 }
 
 ::Ry21Bots.add <- function(player, args, name)
 {
+	if (name != null && (name in ::Ry21Bots.survivors) && ::Ry21Bots.whoHasPlace(::Ry21Bots.survivors[name].number) == null)
+	{
+		::Ry21Bots.addTeammate(player, ::Ry21Bots.survivors[name].number);
+		return;
+	}
 	::Ry21Bots.forgetBotsThatNeverJoined();
 	::Ry21Bots.addSurvivor.call(::AdminSystem, player, args);
-	if (name != null && (name in ::Ry21Bots.survivors))
-		::VSLib.Timers.AddTimer(RY21_SECONDS_TO_JOIN, false, ::Ry21Bots.takeRealPlace, name);
-}
-
-::Ry21Bots.bringBack <- function(missing)
-{
-	foreach (survivor in ::Ry21Bots.team())
-	{
-		if (::Ry21Bots.nameOf(survivor) == missing.name)
-			return;
-	}
-	::VSLib.EasyLogic.LastArgs <- { [-1] = "survivor", [0] = missing.name };
-	::Ry21Bots.add(missing.player, { [0] = missing.name }, missing.name);
 }
 
 ::Ry21Bots.bringBackMissing <- function(player)
 {
 	if (::Ry21Bots.isStillJoining(player))
 		return;
-	local present = {};
-	foreach (survivor in ::Ry21Bots.team())
-	{
-		local name = ::Ry21Bots.nameOf(survivor);
-		if (name != null)
-			present[name] <- true;
-	}
 	local added = 0;
-	foreach (name, details in ::Ry21Bots.survivors)
+	foreach (number, place in ::Ry21Bots.placesOnTheTeam)
 	{
-		if ((name in present) || !::Ry21Bots.belongsHere(name))
+		if (::Ry21Bots.whoHasPlace(number) != null)
 			continue;
+		::Ry21Bots.addTeammate(player, number);
 		added++;
-		::VSLib.Timers.AddTimer(added * RY21_SECONDS_BETWEEN_BOTS, false, ::Ry21Bots.bringBack, { player = player, name = name });
 	}
 	if (added > 0)
-		::Ry21Bots.lastAdd = Time() + added * RY21_SECONDS_BETWEEN_BOTS;
+		::Ry21Bots.lastAdd = Time();
 	::AdminSystem.PrintClientMessage(player, added + " missing bots coming back.");
 }
 
