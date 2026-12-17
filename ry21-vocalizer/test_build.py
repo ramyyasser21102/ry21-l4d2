@@ -7,6 +7,7 @@ from test_pack_vpk import read_vpk
 CHAT_MENUS = ("Move", "TalkL4D2", "TalkL4D1", "Alert", "Enemies", "UtilityL4D2", "UtilityL4D1", "SOS")
 LONGEST_LABEL = 16
 LONGEST_TACTICAL_LABEL = 10
+HOST_MENUS = ("Revive", "Heal", "AddBot", "KickBot")
 SLOTS = {"Center", "North", "NorthEast", "East", "SouthEast", "South", "SouthWest", "West", "NorthWest"}
 
 
@@ -24,10 +25,16 @@ def read_menus() -> dict[str, dict[str, tuple[str, str]]]:
 
 
 class PackTest(unittest.TestCase):
-    def test_mod_contains_only_menus(self) -> None:
+    def test_mod_contains_the_menus_and_the_bot_script(self) -> None:
         self.assertEqual(
             set(read_vpk(pack_vpk(MOD_FOLDER))),
-            {"addoninfo.txt", "scripts/radialmenu.txt", "scripts/kb_act.lst"},
+            {
+                "addoninfo.txt",
+                "scripts/radialmenu.txt",
+                "scripts/kb_act.lst",
+                "scripts/vscripts/director_base_addon.nut",
+                "scripts/vscripts/ry21_vocalizer/bots.nut",
+            },
         )
 
 
@@ -112,6 +119,69 @@ class MenuTest(unittest.TestCase):
                 for target in targets:
                     with self.subTest(menu=name, slot=slot, target=target):
                         self.assertIn(f"{target},Survivor,Alive", menus)
+
+    def test_host_menus_follow_the_survivor_positions_and_open_when_dead(self) -> None:
+        menus = read_menus()
+        positions = {
+            slot: label for slot, (_, label) in menus["Characters,Survivor,Alive"].items() if slot != "Center"
+        }
+        for name in HOST_MENUS:
+            for state in ("Alive", "Dead"):
+                with self.subTest(menu=name, state=state):
+                    slots = menus[f"{name},Survivor,{state}"]
+                    self.assertEqual(set(slots), SLOTS)
+                    labels = {slot: label for slot, (_, label) in slots.items() if slot != "Center"}
+                    self.assertEqual(labels, positions)
+
+    def test_host_menus_run_the_right_command_for_each_survivor(self) -> None:
+        menus = read_menus()
+        commands = {
+            "Revive": "scripted_user_func revive,{0}; scripted_user_func respawn,{0}; none",
+            "Heal": "scripted_user_func health,{0},perm; scripted_user_func give,{0},health; none",
+            "AddBot": "scripted_user_func survivor,{0}; none",
+        }
+        for name, command in commands.items():
+            for slot, (actual, label) in menus[f"{name},Survivor,Alive"].items():
+                if slot != "Center":
+                    with self.subTest(menu=name, slot=slot):
+                        self.assertEqual(actual, command.format(label.lower()))
+        for name in ("Revive", "Heal"):
+            self.assertEqual(menus[f"{name},Survivor,Alive"]["Center"][0], commands[name].format("all"))
+        self.assertEqual(
+            menus["AddBot,Survivor,Alive"]["Center"], ("scripted_user_func missing_bots; none", "Missing bots")
+        )
+        self.assertEqual(
+            menus["KickBot,Survivor,Alive"]["Center"], ("scripted_user_func kick_bot,all; none", "Kick all bots")
+        )
+
+    def test_bot_script_answers_every_command_admin_system_does_not_have(self) -> None:
+        script = (MOD_FOLDER / "scripts/vscripts/ry21_vocalizer/bots.nut").read_text(encoding="ascii")
+        answered = set(re.findall(r'command == "(\w+)"', script))
+        sent = {
+            re.match(r"scripted_user_func (\w+)", command)[1]
+            for name in ("AddBot", "KickBot")
+            for command, _ in read_menus()[f"{name},Survivor,Alive"].values()
+        }
+        self.assertEqual(answered, sent - {"survivor"})
+
+    def test_kicking_uses_the_command_that_only_takes_bots(self) -> None:
+        for slot, (command, label) in read_menus()["KickBot,Survivor,Alive"].items():
+            if slot != "Center":
+                with self.subTest(slot=slot):
+                    self.assertEqual(command, f"scripted_user_func kick_bot,{label.lower()}; none")
+
+    def test_bot_script_knows_the_game_of_every_survivor_in_the_menu(self) -> None:
+        script = (MOD_FOLDER / "scripts/vscripts/ry21_vocalizer/bots.nut").read_text(encoding="ascii")
+        game_of = {name: int(game) for name, game in re.findall(r"^\t(\w+) = \{ game = (\d),", script, re.M)}
+        menus = read_menus()
+        games_in_f4_menu = {
+            label.lower(): int(re.search(r"game_l4d(\d)", command)[1])
+            for slot, (command, label) in menus["Characters,Survivor,Alive"].items()
+            if slot != "Center"
+        }
+        self.assertEqual(game_of, games_in_f4_menu)
+        numbers = re.findall(r"^\t\w+ = \{ game = (\d),.*number = (\d) \}$", script, re.M)
+        self.assertEqual(sorted(numbers), [(game, number) for game in "12" for number in "0123"])
 
     def test_labels_are_short(self) -> None:
         for name in CHAT_MENUS:

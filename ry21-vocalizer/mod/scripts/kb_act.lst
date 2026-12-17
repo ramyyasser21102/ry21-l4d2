@@ -55,6 +55,8 @@
 "+voc_enemies"	"Enemies"
 "+voc_utility"	"Utility"
 "+voc_sos"	"SOS"
+"+voc_revive"	"Revive or heal (host)"
+"+voc_bots"	"Add or kick bots (host)"
 "+mouse_menu Characters"	"Pick your survivor"
 "+ch1; alias -ch1 -mouse_menu"	"Your survivor 1"
 "+ch2; alias -ch2 -mouse_menu"	"Your survivor 2"

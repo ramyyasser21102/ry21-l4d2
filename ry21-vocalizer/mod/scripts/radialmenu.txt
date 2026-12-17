@@ -1,7 +1,7 @@
 //--------------------------------------------------------------------------------------------------
 // RY21's Vocalizer: Radial Menus
 // Based on +ion's Vocalizer, with ideas from Helrika's Vocalizer. Every line is one of the
-// game's own, so no server needs this addon. Some lines of one survivor only play on certain
+// game's own, so no server needs this addon. The host menus at the end also need Admin System. Some lines of one survivor only play on certain
 // maps or in certain situations.
 //
 // Each slot has a command (what happens) and a text (the label you see).
@@ -3705,6 +3705,406 @@
 		"NorthWest"
 		{
 			"command"	"alias +ch1 +mouse_menu F1; alias +ch2 +mouse_menu F2; alias +ch3 +mouse_menu F3; alias +ch4 +mouse_menu F4; alias +ch5 +mouse_menu F5; alias +ch6 +mouse_menu F6; alias +ch7 +mouse_menu F7; game_l4d1; none"
+			"text"		"Francis"
+		}
+	}
+
+//--------------------------------------------------------------------------------------------------
+// For the host, needs the Admin System addon
+//--------------------------------------------------------------------------------------------------
+
+	// H: pick up a downed survivor, or bring a dead one back to you
+	"Revive,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func revive,all; scripted_user_func respawn,all; none"
+			"text"		"Revive all"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func revive,zoey; scripted_user_func respawn,zoey; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func revive,coach; scripted_user_func respawn,coach; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func revive,nick; scripted_user_func respawn,nick; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func revive,ellis; scripted_user_func respawn,ellis; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func revive,rochelle; scripted_user_func respawn,rochelle; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func revive,louis; scripted_user_func respawn,louis; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func revive,bill; scripted_user_func respawn,bill; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func revive,francis; scripted_user_func respawn,francis; none"
+			"text"		"Francis"
+		}
+	}
+
+	"Revive,Survivor,Dead"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func revive,all; scripted_user_func respawn,all; none"
+			"text"		"Revive all"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func revive,zoey; scripted_user_func respawn,zoey; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func revive,coach; scripted_user_func respawn,coach; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func revive,nick; scripted_user_func respawn,nick; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func revive,ellis; scripted_user_func respawn,ellis; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func revive,rochelle; scripted_user_func respawn,rochelle; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func revive,louis; scripted_user_func respawn,louis; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func revive,bill; scripted_user_func respawn,bill; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func revive,francis; scripted_user_func respawn,francis; none"
+			"text"		"Francis"
+		}
+	}
+
+	// MOUSE4 and H: full health
+	"Heal,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func health,all,perm; scripted_user_func give,all,health; none"
+			"text"		"Heal all"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func health,zoey,perm; scripted_user_func give,zoey,health; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func health,coach,perm; scripted_user_func give,coach,health; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func health,nick,perm; scripted_user_func give,nick,health; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func health,ellis,perm; scripted_user_func give,ellis,health; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func health,rochelle,perm; scripted_user_func give,rochelle,health; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func health,louis,perm; scripted_user_func give,louis,health; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func health,bill,perm; scripted_user_func give,bill,health; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func health,francis,perm; scripted_user_func give,francis,health; none"
+			"text"		"Francis"
+		}
+	}
+
+	"Heal,Survivor,Dead"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func health,all,perm; scripted_user_func give,all,health; none"
+			"text"		"Heal all"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func health,zoey,perm; scripted_user_func give,zoey,health; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func health,coach,perm; scripted_user_func give,coach,health; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func health,nick,perm; scripted_user_func give,nick,health; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func health,ellis,perm; scripted_user_func give,ellis,health; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func health,rochelle,perm; scripted_user_func give,rochelle,health; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func health,louis,perm; scripted_user_func give,louis,health; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func health,bill,perm; scripted_user_func give,bill,health; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func health,francis,perm; scripted_user_func give,francis,health; none"
+			"text"		"Francis"
+		}
+	}
+
+	// J: add a bot where you look. Centre: bring back every missing survivor
+	"AddBot,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func missing_bots; none"
+			"text"		"Missing bots"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func survivor,zoey; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func survivor,coach; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func survivor,nick; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func survivor,ellis; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func survivor,rochelle; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func survivor,louis; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func survivor,bill; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func survivor,francis; none"
+			"text"		"Francis"
+		}
+	}
+
+	"AddBot,Survivor,Dead"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func missing_bots; none"
+			"text"		"Missing bots"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func survivor,zoey; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func survivor,coach; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func survivor,nick; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func survivor,ellis; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func survivor,rochelle; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func survivor,louis; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func survivor,bill; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func survivor,francis; none"
+			"text"		"Francis"
+		}
+	}
+
+	// MOUSE4 and J: kick a bot, centre is all. Players always stay
+	"KickBot,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func kick_bot,all; none"
+			"text"		"Kick all bots"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func kick_bot,zoey; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func kick_bot,coach; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func kick_bot,nick; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func kick_bot,ellis; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func kick_bot,rochelle; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func kick_bot,louis; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func kick_bot,bill; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func kick_bot,francis; none"
+			"text"		"Francis"
+		}
+	}
+
+	"KickBot,Survivor,Dead"
+	{
+		"Center"
+		{
+			"command"	"scripted_user_func kick_bot,all; none"
+			"text"		"Kick all bots"
+		}
+		"North"
+		{
+			"command"	"scripted_user_func kick_bot,zoey; none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"	"scripted_user_func kick_bot,coach; none"
+			"text"		"Coach"
+		}
+		"East"
+		{
+			"command"	"scripted_user_func kick_bot,nick; none"
+			"text"		"Nick"
+		}
+		"SouthEast"
+		{
+			"command"	"scripted_user_func kick_bot,ellis; none"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"	"scripted_user_func kick_bot,rochelle; none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"	"scripted_user_func kick_bot,louis; none"
+			"text"		"Louis"
+		}
+		"West"
+		{
+			"command"	"scripted_user_func kick_bot,bill; none"
+			"text"		"Bill"
+		}
+		"NorthWest"
+		{
+			"command"	"scripted_user_func kick_bot,francis; none"
 			"text"		"Francis"
 		}
 	}

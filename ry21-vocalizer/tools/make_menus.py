@@ -24,7 +24,7 @@ def menu(name, slots, note="", state="Survivor,Alive"):
 out = f"""{rule}
 // RY21's Vocalizer: Radial Menus
 // Based on +ion's Vocalizer, with ideas from Helrika's Vocalizer. Every line is one of the
-// game's own, so no server needs this addon. Some lines of one survivor only play on certain
+// game's own, so no server needs this addon. The host menus at the end also need Admin System. Some lines of one survivor only play on certain
 // maps or in certain situations.
 //
 // Each slot has a command (what happens) and a text (the label you see).
@@ -74,11 +74,22 @@ for state in ("Survivor,Alive", "Survivor,Dead", "Spectator"):
         assert len(command) < 500
         slots.append((s, command, who))
     out += menu("Characters", slots, state=state)
+HOST_MENUS = {
+ "Revive": ("H: pick up a downed survivor, or bring a dead one back to you", "scripted_user_func revive,{0}; scripted_user_func respawn,{0}; none", "Revive all"),
+ "Heal": ("MOUSE4 and H: full health", "scripted_user_func health,{0},perm; scripted_user_func give,{0},health; none", "Heal all"),
+ "AddBot": ("J: add a bot where you look. Centre: bring back every missing survivor", "scripted_user_func survivor,{0}; none", "Missing bots"),
+ "KickBot": ("MOUSE4 and J: kick a bot, centre is all. Players always stay", "scripted_user_func kick_bot,{0}; none", "Kick all bots"),
+}
+out += section("For the host, needs the Admin System addon")
+for name, (note, command, everyone) in HOST_MENUS.items():
+    centre = ("Center", "scripted_user_func missing_bots; none" if name == "AddBot" else command.format("all"), everyone)
+    slots = [centre] + [(s, command.format(who.lower()), who) for s, who, _, _ in WHO]
+    for state in ("Survivor,Alive", "Survivor,Dead"): out += menu(name, slots, note if state == "Survivor,Alive" else "", state)
 out = out.rstrip("\n") + "\n}\n"
 (mod / "scripts/radialmenu.txt").write_text(out, encoding="ascii", newline="\n")
 k = (mod / "scripts/kb_act.lst").read_text("latin1")
 head = k[:k.index('"+teamchat"')]
-head += '"+teamchat"\t"Hold: menus also write to team chat"\n' + "".join(f'"+voc_{a}"\t"{b}"\n' for a, b in (("move", "Move"), ("talk", "Talk"), ("alert", "Alert"), ("enemies", "Enemies"), ("utility", "Utility"), ("sos", "SOS")))
+head += '"+teamchat"\t"Hold: menus also write to team chat"\n' + "".join(f'"+voc_{a}"\t"{b}"\n' for a, b in (("move", "Move"), ("talk", "Talk"), ("alert", "Alert"), ("enemies", "Enemies"), ("utility", "Utility"), ("sos", "SOS"), ("revive", "Revive or heal (host)"), ("bots", "Add or kick bots (host)")))
 head += '"+mouse_menu Characters"\t"Pick your survivor"\n' + "".join(f'"+ch{n}; alias -ch{n} -mouse_menu"\t"Your survivor {n}"\n' for n in range(1, 8))
 (mod / "scripts/kb_act.lst").write_text(head, encoding="ascii", newline="\n")
 print("dropped host-only slots:", dropped); print("menus:", len(re.findall(r'\n\t"[^"]+"\n\t\{', out)))
