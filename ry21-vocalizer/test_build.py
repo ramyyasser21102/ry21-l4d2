@@ -1,42 +1,13 @@
 import re
-import struct
-import tempfile
 import unittest
-import zlib
-from pathlib import Path
 
 from build import MOD_FOLDER, pack_vpk
+from test_pack_vpk import read_vpk
 
 CHAT_MENUS = ("Move", "TalkL4D2", "TalkL4D1", "Alert", "Enemies", "UtilityL4D2", "UtilityL4D1", "SOS")
 LONGEST_LABEL = 16
 LONGEST_TACTICAL_LABEL = 10
 SLOTS = {"Center", "North", "NorthEast", "East", "SouthEast", "South", "SouthWest", "West", "NorthWest"}
-
-
-def read_vpk(vpk: bytes) -> dict[str, bytes]:
-    signature, version, tree_length = struct.unpack("<III", vpk[:12])
-    assert (signature, version) == (0x55AA1234, 1)
-    position = 12
-    files = {}
-
-    def next_string() -> str:
-        nonlocal position
-        end = vpk.index(b"\0", position)
-        text = vpk[position:end].decode("ascii")
-        position = end + 1
-        return text
-
-    while extension := next_string():
-        while folder := next_string():
-            while name := next_string():
-                crc, preload, archive, offset, length, terminator = struct.unpack("<IHHIIH", vpk[position : position + 18])
-                position += 18
-                start = 12 + tree_length + offset
-                content = vpk[start : start + length]
-                assert (preload, archive, terminator, crc) == (0, 0x7FFF, 0xFFFF, zlib.crc32(content))
-                files[f"{folder}/{name}.{extension}".removeprefix(" /")] = content
-    assert position == 12 + tree_length
-    return files
 
 
 def read_menus() -> dict[str, dict[str, tuple[str, str]]]:
@@ -53,15 +24,6 @@ def read_menus() -> dict[str, dict[str, tuple[str, str]]]:
 
 
 class PackTest(unittest.TestCase):
-    def test_packed_files_read_back_unchanged(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            (root / "scripts").mkdir()
-            contents = {"addoninfo.txt": b"info", "scripts/a.txt": b"first", "scripts/b.lst": b"second"}
-            for path, content in contents.items():
-                (root / path).write_bytes(content)
-            self.assertEqual(read_vpk(pack_vpk(root)), contents)
-
     def test_mod_contains_only_menus(self) -> None:
         self.assertEqual(
             set(read_vpk(pack_vpk(MOD_FOLDER))),
