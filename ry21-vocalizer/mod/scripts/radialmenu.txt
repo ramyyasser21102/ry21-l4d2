@@ -71,8 +71,8 @@
 		}
 	}
 
-	// X: answers and manners, for Nick, Rochelle, Coach and Ellis
-	"TalkL4D2,Survivor,Alive"
+	// X: answers and manners
+	"Talk,Survivor,Alive"
 	{
 		"Center"
 		{
@@ -91,8 +91,8 @@
 		}
 		"East"
 		{
-			"command"	"vocalize PlayerYouAreWelcome"
-			"text"		"Welcome"
+			"command"	"vocalize PlayerNegative"
+			"text"		"Agh!"
 		}
 		"SouthEast"
 		{
@@ -116,63 +116,13 @@
 		}
 		"NorthWest"
 		{
-			"command"	"vocalize PlayerAnswerLostCall"
-			"text"		"Here"
-		}
-	}
-
-	// X: answers and manners, for Bill, Zoey, Francis and Louis
-	"TalkL4D1,Survivor,Alive"
-	{
-		"Center"
-		{
-			"command"	"vocalize PlayerAskReady"
-			"text"		"Ready?"
-		}
-		"North"
-		{
-			"command"	"vocalize PlayerLaugh"
-			"text"		"Laugh"
-		}
-		"NorthEast"
-		{
-			"command"	"vocalize PlayerNiceJob"
-			"text"		"Nice"
-		}
-		"East"
-		{
 			"command"	"vocalize PlayerYouAreWelcome"
 			"text"		"Welcome"
 		}
-		"SouthEast"
-		{
-			"command"	"vocalize PlayerYes"
-			"text"		"Yes"
-		}
-		"South"
-		{
-			"command"	"vocalize PlayerSorry"
-			"text"		"Sorry"
-		}
-		"SouthWest"
-		{
-			"command"	"vocalize PlayerNo"
-			"text"		"No"
-		}
-		"West"
-		{
-			"command"	"vocalize PlayerThanks"
-			"text"		"Thanks"
-		}
-		"NorthWest"
-		{
-			"command"	"vocalize PlayerAreaClear"
-			"text"		"Clear"
-		}
 	}
 
-	// C: danger and support
-	"Alert,Survivor,Alive"
+	// C: danger and support, for Nick, Rochelle, Coach and Ellis
+	"AlertL4D2,Survivor,Alive"
 	{
 		"Center"
 		{
@@ -186,8 +136,58 @@
 		}
 		"NorthEast"
 		{
-			"command"	"vocalize PlayerKillThatLight"
-			"text"		"Lights off"
+			"command"	"vocalize PlayerAnswerLostCall"
+			"text"		"Here"
+		}
+		"East"
+		{
+			"command"	"vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthEast"
+		{
+			"command"	"vocalize PlayerLookOut"
+			"text"		"Look out"
+		}
+		"South"
+		{
+			"command"	"vocalize PlayerWarnCareful"
+			"text"		"Careful"
+		}
+		"SouthWest"
+		{
+			"command"	"vocalize PlayerImWithYou"
+			"text"		"With you"
+		}
+		"West"
+		{
+			"command"	"vocalize PlayerToTheRescue"
+			"text"		"Coming"
+		}
+		"NorthWest"
+		{
+			"command"	"vocalize PlayerEmphaticGo"
+			"text"		"Go!"
+		}
+	}
+
+	// C: danger and support, for Bill, Zoey, Francis and Louis
+	"AlertL4D1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"	"vocalize PlayerDeath"
+			"text"		"Scream"
+		}
+		"North"
+		{
+			"command"	"vocalize PlayerIncoming"
+			"text"		"Horde"
+		}
+		"NorthEast"
+		{
+			"command"	"vocalize PlayerAreaClear"
+			"text"		"Clear"
 		}
 		"East"
 		{
@@ -474,7 +474,7 @@
 		}
 	}
 
-	"TalkL4D2Team,Survivor,Alive"
+	"TalkTeam,Survivor,Alive"
 	{
 		"Center"
 		{
@@ -493,8 +493,8 @@
 		}
 		"East"
 		{
-			"command"	"say_team Welcome; vocalize PlayerYouAreWelcome"
-			"text"		"Welcome"
+			"command"	"vocalize PlayerNegative"
+			"text"		"Agh!"
 		}
 		"SouthEast"
 		{
@@ -518,61 +518,12 @@
 		}
 		"NorthWest"
 		{
-			"command"	"say_team Here; vocalize PlayerAnswerLostCall"
-			"text"		"Here"
-		}
-	}
-
-	"TalkL4D1Team,Survivor,Alive"
-	{
-		"Center"
-		{
-			"command"	"say_team Ready?; vocalize PlayerAskReady"
-			"text"		"Ready?"
-		}
-		"North"
-		{
-			"command"	"vocalize PlayerLaugh"
-			"text"		"Laugh"
-		}
-		"NorthEast"
-		{
-			"command"	"say_team Nice; vocalize PlayerNiceJob"
-			"text"		"Nice"
-		}
-		"East"
-		{
 			"command"	"say_team Welcome; vocalize PlayerYouAreWelcome"
 			"text"		"Welcome"
 		}
-		"SouthEast"
-		{
-			"command"	"say_team Yes; vocalize PlayerYes"
-			"text"		"Yes"
-		}
-		"South"
-		{
-			"command"	"say_team Sorry; vocalize PlayerSorry"
-			"text"		"Sorry"
-		}
-		"SouthWest"
-		{
-			"command"	"say_team No; vocalize PlayerNo"
-			"text"		"No"
-		}
-		"West"
-		{
-			"command"	"say_team Thanks; vocalize PlayerThanks"
-			"text"		"Thanks"
-		}
-		"NorthWest"
-		{
-			"command"	"say_team CLEAR!; vocalize PlayerAreaClear"
-			"text"		"CLEAR!"
-		}
 	}
 
-	"AlertTeam,Survivor,Alive"
+	"AlertL4D2Team,Survivor,Alive"
 	{
 		"Center"
 		{
@@ -586,8 +537,57 @@
 		}
 		"NorthEast"
 		{
-			"command"	"say_team LIGHTS OFF!; vocalize PlayerKillThatLight"
-			"text"		"LIGHTS OFF!"
+			"command"	"say_team Here; vocalize PlayerAnswerLostCall"
+			"text"		"Here"
+		}
+		"East"
+		{
+			"command"	"say_team BEHIND!; vocalize PlayerWatchOutBehind"
+			"text"		"BEHIND!"
+		}
+		"SouthEast"
+		{
+			"command"	"say_team LOOK OUT!; vocalize PlayerLookOut"
+			"text"		"LOOK OUT!"
+		}
+		"South"
+		{
+			"command"	"say_team Careful; vocalize PlayerWarnCareful"
+			"text"		"Careful"
+		}
+		"SouthWest"
+		{
+			"command"	"say_team With you; vocalize PlayerImWithYou"
+			"text"		"With you"
+		}
+		"West"
+		{
+			"command"	"say_team Coming; vocalize PlayerToTheRescue"
+			"text"		"Coming"
+		}
+		"NorthWest"
+		{
+			"command"	"say_team GO!; vocalize PlayerEmphaticGo"
+			"text"		"GO!"
+		}
+	}
+
+	"AlertL4D1Team,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"	"vocalize PlayerDeath"
+			"text"		"Scream"
+		}
+		"North"
+		{
+			"command"	"say_team HORDE!; vocalize PlayerIncoming"
+			"text"		"HORDE!"
+		}
+		"NorthEast"
+		{
+			"command"	"say_team CLEAR!; vocalize PlayerAreaClear"
+			"text"		"CLEAR!"
 		}
 		"East"
 		{

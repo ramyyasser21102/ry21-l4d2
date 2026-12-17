@@ -4,7 +4,7 @@ import unittest
 from build import MOD_FOLDER, pack_vpk
 from test_pack_vpk import read_vpk
 
-CHAT_MENUS = ("Move", "TalkL4D2", "TalkL4D1", "Alert", "Enemies", "UtilityL4D2", "UtilityL4D1", "SOS")
+CHAT_MENUS = ("Move", "Talk", "AlertL4D2", "AlertL4D1", "Enemies", "UtilityL4D2", "UtilityL4D1", "SOS")
 LONGEST_LABEL = 16
 LONGEST_TACTICAL_LABEL = 10
 HOST_MENUS = ("Revive", "Heal", "AddBot", "KickBot")
@@ -74,8 +74,8 @@ class MenuTest(unittest.TestCase):
 
     def test_clear_never_plays_the_defib_lines(self) -> None:
         menus = read_menus()
-        self.assertEqual(menus["TalkL4D1,Survivor,Alive"]["NorthWest"], ("vocalize PlayerAreaClear", "Clear"))
-        self.assertEqual(menus["TalkL4D2,Survivor,Alive"]["NorthWest"], ("vocalize PlayerAnswerLostCall", "Here"))
+        self.assertEqual(menus["AlertL4D1,Survivor,Alive"]["NorthEast"], ("vocalize PlayerAreaClear", "Clear"))
+        self.assertEqual(menus["AlertL4D2,Survivor,Alive"]["NorthEast"], ("vocalize PlayerAnswerLostCall", "Here"))
 
     def test_chosen_positions(self) -> None:
         menus = read_menus()
@@ -83,18 +83,20 @@ class MenuTest(unittest.TestCase):
             "Center": "Ready?",
             "North": "Laugh",
             "NorthEast": "Nice",
-            "East": "Welcome",
+            "East": "Agh!",
             "SouthEast": "Yes",
             "South": "Sorry",
             "SouthWest": "No",
             "West": "Thanks",
+            "NorthWest": "Welcome",
         }
-        for name in ("TalkL4D1", "TalkL4D2"):
-            labels = {slot: label for slot, (_, label) in menus[f"{name},Survivor,Alive"].items()}
-            self.assertEqual(labels, labels | talk)
+        labels = {slot: label for slot, (_, label) in menus["Talk,Survivor,Alive"].items()}
+        self.assertEqual(labels, talk)
+        self.assertEqual(menus["Talk,Survivor,Alive"]["East"], ("vocalize PlayerNegative", "Agh!"))
         self.assertEqual(menus["Move,Survivor,Alive"]["Center"], ("vocalize SmartLook", "Look"))
-        self.assertEqual(menus["Alert,Survivor,Alive"]["Center"], ("vocalize PlayerDeath", "Scream"))
-        self.assertEqual(menus["Alert,Survivor,Alive"]["SouthEast"], ("vocalize PlayerLookOut", "Look out"))
+        for name in ("AlertL4D1", "AlertL4D2"):
+            self.assertEqual(menus[f"{name},Survivor,Alive"]["Center"], ("vocalize PlayerDeath", "Scream"))
+            self.assertEqual(menus[f"{name},Survivor,Alive"]["SouthEast"], ("vocalize PlayerLookOut", "Look out"))
 
     def test_voice_menus_never_write_to_chat(self) -> None:
         for name, slots in read_menus().items():
