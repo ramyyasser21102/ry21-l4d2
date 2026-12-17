@@ -7,9 +7,12 @@ My Left 4 Dead 2 config and mods.
 | Path | Holds | In git |
 | --- | --- | --- |
 | `ry21-config/cfg/` | Config files, copied to `left4dead2/cfg/` | Yes |
+| `ry21-config/cfg/ry21/custom.cfg` | Tweaks to turn on and off. Runs last, so it wins over the other files | Yes |
 | `ry21-config/backup/` | My game files from before this config | Yes |
 | `ry21-config/tools/` | Script that checks binds, menus and commands | Yes |
 | `ry21-vocalizer/` | Radial voice menus mod | Yes |
+| `drop-fists/` | Drop the held item with one key, and fists. See its [README](drop-fists/README.md) | Yes |
+| `pack_vpk.py` | Packs a mod into a `.vpk`, shared by both mods | Yes |
 | `docs/plans/` | Plans behind the changes | Yes |
 | `draft/` | Other people's mods, kept to learn from | No |
 
@@ -25,7 +28,7 @@ My Left 4 Dead 2 config and mods.
 
 ## What git ignores
 
-1. Work by other people goes in `draft/<name>/`, untouched. It is never published.
+1. Work by other people goes in `draft/<name>/`, untouched. It is not published, except for files that one of our mods needs to work, such as the fists model. Those go in that mod with credit to the author.
 2. Anything a script can rebuild is ignored, such as `.vpk` files.
 3. Everything else is our own source and is committed.
 
@@ -45,4 +48,4 @@ The first command is only needed after changing `tools/make_menus.py`, and needs
 
 ## Credits
 
-The vocalizer is based on +ion's Vocalizer, with ideas from Helrika's Vocalizer. The config is based on Ultimate Config.
+The credits of the drop and fists mod are in its [README](drop-fists/README.md). The vocalizer is based on +ion's Vocalizer, with ideas from Helrika's Vocalizer. The config is based on Ultimate Config.
