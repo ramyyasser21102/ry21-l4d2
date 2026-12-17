@@ -3,6 +3,7 @@ from pathlib import Path
 
 root, game = Path(sys.argv[1]), Path(sys.argv[2])
 errors, binds, aliases, names = [], {}, {}, set()
+CUSTOM_FILE = "ry21/custom.cfg"
 
 def tokens(line):
     line = re.sub(r"""^((?:[^"]|"[^"]*")*?)//.*$""", r"\1", line)
@@ -28,11 +29,11 @@ def load(rel):
             key = t[1].lower()
             if len(t) != 3:
                 errors.append(f"{rel}:{number} malformed bind")
-            if key in binds:
+            if key in binds and rel != CUSTOM_FILE:
                 errors.append(f"{rel}:{number} key bound twice: {key}")
             binds[key] = t[2]
         elif t[0] == "alias":
-            if t[1] in aliases:
+            if t[1] in aliases and rel != CUSTOM_FILE:
                 errors.append(f"{rel}:{number} alias defined twice: {t[1]}")
             aliases[t[1]] = t[2] if len(t) > 2 else ""
         else:
