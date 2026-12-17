@@ -1,0 +1,10 @@
+"UnlitGeneric"
+{
+	"$basetexture"	"vgui/hud/icon_fists"
+	"$basetexturetransform"	"center .5 .5 scale 2 2 rotate 0 translate .5 .5"
+	"$translucent"	"1"
+	"$vertexcolor"	"1"
+	"$vertexalpha"	"1"
+	"$ignorez"	"1"
+	"$no_fullbright"	"1"
+}

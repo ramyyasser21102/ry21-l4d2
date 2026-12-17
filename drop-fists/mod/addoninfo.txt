@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	AddonTitle		"RY21's Drop & Fists"
+	AddonVersion		"1.0"
+	AddonDescription	"One key drops the held item from any slot. Fists appear when the secondary slot is empty. Based on Drop Items by Geebanger0 and Standalone Fists by 4xelm16. Fists model by Deadlock. Fists as back-up melee by machien_gun_joe148."
+	AddonAuthor		"RY21"
+
+	AddonSteamAppID		550
+	AddonContent_Script	1
+	AddonContent_Weapon	1
+}
